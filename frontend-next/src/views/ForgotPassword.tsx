@@ -1,23 +1,31 @@
 "use client";
-// src/pages/ForgotPassword.tsx
-
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link";
-
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form"
 import { BookOpen, Loader2, Mail } from "lucide-react"
 import { useAuth } from "../hooks/useAuth"
 import { getApiErrorMessage } from "../lib/api-error"
 import { toast } from "react-toastify";
+import { useAppSelector } from "../store/hooks"
 
 interface ForgotForm {
     email: string
 }
 
 const ForgotPassword = () => {
+    const navigate = useRouter()
     const { forgotPassword } = useAuth()
     const [loading, setLoading] = useState(false)
     const [sent, setSent] = useState(false)
+
+    const { isLoggedIn } = useAppSelector(state => state.auth)
+
+    useEffect(() => {
+        if (isLoggedIn) {
+            navigate.replace("/")
+        }
+    }, [isLoggedIn, navigate])
 
     const {
         register,
@@ -28,12 +36,9 @@ const ForgotPassword = () => {
     const onSubmit = async (data: ForgotForm) => {
         try {
             setLoading(true)
-
             await forgotPassword({ email: data.email })
-
             setSent(true)
             toast.success("Reset email sent successfully!")
-
         } catch (error: unknown) {
             toast.error(getApiErrorMessage(error, "Failed to send reset email"))
         } finally {
@@ -41,132 +46,107 @@ const ForgotPassword = () => {
         }
     }
 
+    if (isLoggedIn) return null;
+
     return (
-        <div className="min-h-screen bg-[#FFFBF5] flex items-center justify-center px-4 py-12">
-            <div className="w-full max-w-md">
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+        <div style={{ minHeight: "100vh", width: "100%", background: "#F5F3EF", display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 20px", position: "relative", overflow: "hidden" }}>
+            
+            {/* Background Ornaments */}
+            <div style={{ position: "absolute", top: "-10%", left: "-5%", width: 500, height: 500, background: "radial-gradient(circle, rgba(249,115,22,0.1) 0%, rgba(249,115,22,0) 70%)", borderRadius: "50%", filter: "blur(40px)", zIndex: 0, pointerEvents: "none" }} />
+            <div style={{ position: "absolute", bottom: "-10%", right: "-5%", width: 400, height: 400, background: "radial-gradient(circle, rgba(249,115,22,0.08) 0%, rgba(249,115,22,0) 70%)", borderRadius: "50%", filter: "blur(40px)", zIndex: 0, pointerEvents: "none" }} />
 
-                    {/* Logo */}
-                    <div className="flex flex-col items-center gap-2 mb-8">
-                        <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
-                            <BookOpen
-                                size={24}
-                                className="text-orange-500"
-                            />
+            <div style={{ width: "100%", maxWidth: 420, position: "relative", zIndex: 1 }}>
+                
+                <div style={{ background: "#fff", borderRadius: 28, padding: "40px 32px", boxShadow: "0 20px 60px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.02)", border: "1px solid rgba(255,255,255,0.8)" }}>
+                    
+                    {/* Header */}
+                    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, marginBottom: 36, textAlign: "center" }}>
+                        <div style={{ width: 56, height: 56, borderRadius: 16, background: "linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px rgba(249,115,22,0.1)" }}>
+                            <BookOpen size={28} color="#f97316" />
                         </div>
-
-                        <h1 className="text-2xl font-bold text-gray-800">
-                            Forgot Password?
-                        </h1>
-
-                        <p className="text-sm text-gray-500 text-center">
-                            Enter your email and we'll send you a reset link
-                        </p>
+                        <div>
+                            <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, color: "#111827", letterSpacing: "-0.02em" }}>
+                                Forgot Password?
+                            </h1>
+                            <p style={{ margin: "6px 0 0", fontSize: 14, color: "#6b7280" }}>
+                                Enter your email and we'll send you a reset link
+                            </p>
+                        </div>
                     </div>
 
                     {sent ? (
-                        <div className="flex flex-col items-center gap-4 py-4">
-
-                            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-                                <Mail
-                                    size={28}
-                                    className="text-green-500"
-                                />
+                        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: "16px 0" }}>
+                            <div style={{ width: 64, height: 64, borderRadius: 32, background: "linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 10px rgba(34,197,94,0.1)" }}>
+                                <Mail size={32} color="#22c55e" />
                             </div>
-
-                            <p className="text-center text-gray-600 text-sm">
+                            <p style={{ textAlign: "center", color: "#4b5563", fontSize: 15, fontWeight: 500 }}>
                                 Reset link sent! Check your email inbox.
                             </p>
-
-                            <Link
-                                href="/login"
-                                className="text-orange-500 font-medium hover:text-orange-600 text-sm"
-                            >
+                            <Link href="/login" style={{ marginTop: 8, color: "#f97316", fontWeight: 700, fontSize: 14, textDecoration: "none" }}>
                                 Back to Login
                             </Link>
-
                         </div>
                     ) : (
-                        <form
-                            onSubmit={handleSubmit(onSubmit)}
-                            className="flex flex-col gap-4"
-                        >
-
+                        <form onSubmit={handleSubmit(onSubmit)} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+                            
                             {/* Email */}
-                            <div className="flex flex-col gap-1.5">
-
-                                <label className="text-sm font-medium text-gray-700">
-                                    Email Address
-                                </label>
-
+                            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                                <label style={{ fontSize: 13, fontWeight: 700, color: "#374151" }}>Email Address</label>
                                 <input
                                     type="email"
                                     placeholder="Enter your email"
-                                    autoComplete="email"
                                     {...register("email", {
                                         required: "Email is required",
-                                        pattern: {
-                                            value:
-                                                /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                                            message: "Invalid email format",
-                                        },
+                                        pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: "Invalid email format" }
                                     })}
-                                    className={`
-                                        w-full px-4 py-3 rounded-xl border text-sm
-                                        outline-none transition-colors
-                                        ${
-                                            errors.email
-                                                ? "border-red-400"
-                                                : "border-gray-200 focus:border-orange-400"
-                                        }
-                                    `}
+                                    style={{
+                                        width: "100%", padding: "14px 16px", borderRadius: 14, fontSize: 14,
+                                        background: "#f9fafb", border: errors.email ? "1px solid #fca5a5" : "1px solid #e5e7eb",
+                                        color: "#111827", outline: "none", transition: "all .2s"
+                                    }}
+                                    onFocus={(e) => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.borderColor = errors.email ? "#ef4444" : "#fbd38d"; e.currentTarget.style.boxShadow = errors.email ? "0 0 0 4px rgba(239,68,68,0.1)" : "0 0 0 4px rgba(249,115,22,0.1)" }}
+                                    onBlur={(e) => { e.currentTarget.style.background = "#f9fafb"; e.currentTarget.style.borderColor = errors.email ? "#fca5a5" : "#e5e7eb"; e.currentTarget.style.boxShadow = "none" }}
                                 />
-
-                                {errors.email && (
-                                    <p className="text-xs text-red-500">
-                                        {errors.email.message}
-                                    </p>
-                                )}
+                                {errors.email && <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: "#ef4444" }}>{errors.email.message}</p>}
                             </div>
 
                             {/* Submit Button */}
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="
-                                    w-full bg-orange-500 text-white py-3 rounded-xl
-                                    font-medium hover:bg-orange-600 transition-colors
-                                    disabled:opacity-60 flex items-center
-                                    justify-center gap-2 mt-2
-                                "
+                                style={{
+                                    width: "100%", padding: "14px", borderRadius: 14, marginTop: 12,
+                                    background: "linear-gradient(135deg, #f97316 0%, #ea580c 100%)",
+                                    color: "#fff", border: "none", fontSize: 15, fontWeight: 700,
+                                    cursor: loading ? "not-allowed" : "pointer", opacity: loading ? 0.7 : 1,
+                                    boxShadow: "0 6px 20px rgba(234,88,12,0.3)", transition: "all .2s",
+                                    display: "flex", alignItems: "center", justifyContent: "center", gap: 10
+                                }}
+                                onMouseEnter={(e) => { if(!loading) e.currentTarget.style.transform = "translateY(-1px)"; if(!loading) e.currentTarget.style.boxShadow = "0 8px 25px rgba(234,88,12,0.4)" }}
+                                onMouseLeave={(e) => { if(!loading) e.currentTarget.style.transform = "translateY(0)"; if(!loading) e.currentTarget.style.boxShadow = "0 6px 20px rgba(234,88,12,0.3)" }}
+                                onMouseDown={(e) => { if(!loading) e.currentTarget.style.transform = "translateY(1px)" }}
+                                onMouseUp={(e) => { if(!loading) e.currentTarget.style.transform = "translateY(-1px)" }}
                             >
-                                {loading && (
-                                    <Loader2
-                                        size={18}
-                                        className="animate-spin"
-                                    />
-                                )}
-
-                                {loading
-                                    ? "Sending..."
-                                    : "Send Reset Link"}
+                                {loading && <Loader2 size={18} style={{ animation: "spin 1s linear infinite" }} />}
+                                {loading ? "Sending..." : "Send Reset Link"}
                             </button>
-
-                            {/* Login Link */}
-                            <Link
-                                href="/login"
-                                className="
-                                    text-center text-sm text-gray-500
-                                    hover:text-orange-500
-                                "
-                            >
-                                Back to Login
-                            </Link>
-
                         </form>
+                    )}
+
+                    {/* Footer */}
+                    {!sent && (
+                        <div style={{ marginTop: 32, textAlign: "center" }}>
+                            <p style={{ margin: 0, fontSize: 14, color: "#6b7280", fontWeight: 500 }}>
+                                Remembered your password?{" "}
+                                <Link href="/login" style={{ color: "#f97316", fontWeight: 700, textDecoration: "none" }}>
+                                    Back to Login
+                                </Link>
+                            </p>
+                        </div>
                     )}
                 </div>
             </div>
+            <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
         </div>
     )
 }

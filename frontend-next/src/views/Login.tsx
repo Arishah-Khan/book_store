@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link";
 import { useForm } from "react-hook-form"
 import { Eye, EyeOff, BookOpen, Loader2 } from "lucide-react"
@@ -8,6 +8,7 @@ import { useAuth } from "../hooks/useAuth"
 import { getApiErrorMessage } from "../lib/api-error"
 import { toast } from "react-toastify";
 import { APP_NAME } from "../utils/constants"
+import { useAppSelector } from "../store/hooks"
 
 interface LoginForm {
     email:    string
@@ -19,6 +20,13 @@ const Login = () => {
     const [loading,      setLoading]      = useState(false)
     const navigate = useRouter()
     const { login } = useAuth()
+    const { isLoggedIn } = useAppSelector(state => state.auth)
+
+    useEffect(() => {
+        if (isLoggedIn) {
+            navigate.replace("/")
+        }
+    }, [isLoggedIn, navigate])
 
     const {
         register,
@@ -38,6 +46,8 @@ const Login = () => {
             setLoading(false)
         }
     }
+
+    if (isLoggedIn) return null;
 
     return (
         <div style={{ minHeight: "100vh", width: "100%", background: "#F5F3EF", display: "flex", alignItems: "center", justifyContent: "center", padding: "40px 20px", position: "relative", overflow: "hidden" }}>

@@ -1,13 +1,14 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link";
 import { useForm } from "react-hook-form"
-import { Eye, EyeOff, BookOpen, Loader2 } from "lucide-react"
+import { Eye, EyeOff, BookOpen, Loader2, ChevronDown } from "lucide-react"
 import { toast } from "react-toastify";
 import { useAuth } from "../hooks/useAuth"
 import { getApiErrorMessage } from "../lib/api-error"
 import { APP_NAME } from "../utils/constants"
+import { useAppSelector } from "../store/hooks"
 
 interface RegisterForm {
     fullName: string
@@ -29,6 +30,13 @@ const Register = () => {
 
     const navigate = useRouter()
     const { register: registerUser } = useAuth()
+    const { isLoggedIn } = useAppSelector(state => state.auth)
+
+    useEffect(() => {
+        if (isLoggedIn) {
+            navigate.replace("/")
+        }
+    }, [isLoggedIn, navigate])
 
     const {
         register,
@@ -66,6 +74,8 @@ const Register = () => {
             setLoading(false)
         }
     }
+
+    if (isLoggedIn) return null;
 
     const inputStyle = {
         width: "100%", padding: "14px 16px", borderRadius: 14, fontSize: 14,
@@ -296,21 +306,24 @@ const Register = () => {
 
                             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                                 <label style={{ fontSize: 13, fontWeight: 700, color: "#374151" }}>Province</label>
-                                <select
-                                    disabled={loading}
-                                    {...register("province", { required: "Province is required" })}
-                                    style={{ ...inputStyle, border: errors.province ? "1px solid #fca5a5" : "1px solid #e5e7eb", appearance: "none" }}
-                                    onFocus={(e) => handleFocus(e, !!errors.province)}
-                                    onBlur={(e) => handleBlur(e, !!errors.province)}
-                                >
-                                    <option value="">Select Province</option>
-                                    <option value="Sindh">Sindh</option>
-                                    <option value="Punjab">Punjab</option>
-                                    <option value="Balochistan">Balochistan</option>
-                                    <option value="KPK">KPK</option>
-                                    <option value="Gilgit Baltistan">Gilgit Baltistan</option>
-                                    <option value="Azad Kashmir">Azad Kashmir</option>
-                                </select>
+                                <div style={{ position: "relative" }}>
+                                    <select
+                                        disabled={loading}
+                                        {...register("province", { required: "Province is required" })}
+                                        style={{ ...inputStyle, width: "100%", border: errors.province ? "1px solid #fca5a5" : "1px solid #e5e7eb", appearance: "none" }}
+                                        onFocus={(e) => handleFocus(e, !!errors.province)}
+                                        onBlur={(e) => handleBlur(e, !!errors.province)}
+                                    >
+                                        <option value="">Select Province</option>
+                                        <option value="Sindh">Sindh</option>
+                                        <option value="Punjab">Punjab</option>
+                                        <option value="Balochistan">Balochistan</option>
+                                        <option value="KPK">KPK</option>
+                                        <option value="Gilgit Baltistan">Gilgit Baltistan</option>
+                                        <option value="Azad Kashmir">Azad Kashmir</option>
+                                    </select>
+                                    <ChevronDown size={18} style={{ position: "absolute", right: 16, top: "50%", transform: "translateY(-50%)", color: "#9ca3af", pointerEvents: "none" }} />
+                                </div>
                                 {errors.province && <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: "#ef4444" }}>{errors.province.message}</p>}
                             </div>
                         </div>

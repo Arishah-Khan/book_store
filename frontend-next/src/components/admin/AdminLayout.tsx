@@ -252,7 +252,6 @@ const AdminLayout = ({ children, title }: Props) => {
                                     Administrator
                                 </p>
                             </div>
-                            <ChevronDown size={14} className="hidden md:block" style={{ color: '#94a3b8' }} />
                         </div>
                     </div>
                 </header>
