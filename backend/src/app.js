@@ -57,7 +57,7 @@ app.use(cookieParser())
 // Global limiter
 const globalLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 1000, // Increased from 100 to 1000 to allow frontend polling
+    max: 3000, // Safe limit for production to avoid 429 errors
     message: {
         success: false,
         message: "Too many requests - 15 min baad try karo"
