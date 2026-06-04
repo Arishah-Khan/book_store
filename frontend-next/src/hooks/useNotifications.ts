@@ -33,8 +33,8 @@ export const useNotifications = ({ enabled = true } = {}) => {
         setIsLoading(true)
         fetchNotifications().finally(() => setIsLoading(false))
 
-        // Poll every 15 seconds
-        const intervalId = setInterval(fetchNotifications, 15000)
+        // Poll every 60 seconds to avoid hitting rate limits
+        const intervalId = setInterval(fetchNotifications, 60000)
 
         // Refetch when user switches tabs back to this window
         const onFocus = () => fetchNotifications()
