@@ -282,7 +282,7 @@ const Books = () => {
 
                 {/* ── Books Grid ── */}
                 {isLoading ? (
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: 24 }}>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 lg:gap-7">
                         {[...Array(15)].map((_, i) => (
                             <div key={i} style={{ background: "#e5e7eb", borderRadius: 20, aspectRatio: "3/4", animation: "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite", animationDelay: `${i * 0.1}s` }} />
                         ))}
@@ -314,7 +314,7 @@ const Books = () => {
                         </button>
                     </div>
                 ) : (
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: 24 }}>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 lg:gap-7">
                         {books.map(book => (
                             <BookCard key={book._id} book={book} />
                         ))}

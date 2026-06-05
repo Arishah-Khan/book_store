@@ -8,7 +8,6 @@ import { getDiscountPercent } from "../../lib/book"
 import { toastApiError } from "../../lib/api-error"
 import { toast } from "react-toastify";
 import { useAppSelector } from "../../store/hooks"
-import { useState } from "react"
 
 interface Props {
     book: Book
@@ -18,7 +17,6 @@ const BookCard = ({ book }: Props) => {
     const { isLoggedIn } = useAppSelector(state => state.auth)
     const { addToCart }     = useCart()
     const { addToWishlist } = useWishlist()
-    const [isHovered, setIsHovered] = useState(false)
 
     const currentPrice = book.discountPrice > 0 ? book.discountPrice : book.price
     const discountPercent = getDiscountPercent(book.price, currentPrice)
@@ -57,45 +55,29 @@ const BookCard = ({ book }: Props) => {
     return (
         <Link
             href={`/books/${book._id}`}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            style={{
-                display: "block",
-                background: "#fff",
-                borderRadius: 20,
-                border: "1px solid #f0ede9",
-                overflow: "hidden",
-                textDecoration: "none",
-                transition: "all .25s ease",
-                transform: isHovered ? "translateY(-6px)" : "translateY(0)",
-                boxShadow: isHovered ? "0 12px 30px rgba(0,0,0,0.08)" : "0 2px 8px rgba(0,0,0,0.04)"
-            }}
+            className="group block bg-white rounded-[20px] border border-[#f0ede9] overflow-hidden no-underline transition-all duration-200 hover:-translate-y-1.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
         >
             {/* ── Image Area ── */}
-            <div style={{ position: "relative", width: "100%", aspectRatio: "3/4", background: "#f9fafb", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+            <div className="relative w-full aspect-[3/4] bg-gray-50 flex items-center justify-center overflow-hidden">
                 {currentImage ? (
                     <img
                         src={currentImage}
                         alt={book.title}
-                        style={{
-                            width: "100%", height: "100%", objectFit: "cover", color: "transparent",
-                            transition: "transform .5s ease",
-                            transform: isHovered ? "scale(1.06)" : "scale(1)"
-                        }}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         onError={(e) => {
                             (e.target as HTMLImageElement).src = "https://placehold.co/300x400/f3f4f6/a3a3a3?text=No+Cover"
                         }}
                     />
                 ) : (
-                    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8, color: "#9ca3af" }}>
+                    <div className="flex flex-col items-center gap-2 text-gray-400">
                         <ImageIcon size={32} />
-                        <span style={{ fontSize: 12, fontWeight: 600 }}>No Cover</span>
+                        <span className="text-xs font-semibold">No Cover</span>
                     </div>
                 )}
 
                 {/* Badges */}
                 {discountPercent > 0 && (
-                    <span style={{ position: "absolute", top: 12, left: 12, background: "#ef4444", color: "#fff", padding: "4px 10px", borderRadius: 999, fontSize: 11, fontWeight: 800, letterSpacing: "0.05em", boxShadow: "0 2px 8px rgba(239,68,68,0.4)" }}>
+                    <span style={{ padding: "3px 8px" }} className="absolute top-2 left-2 md:top-3 md:left-3 bg-red-500 text-white rounded-full text-[10px] md:text-xs font-extrabold tracking-wide shadow-[0_2px_8px_rgba(239,68,68,0.4)]">
                         {discountPercent}% OFF
                     </span>
                 )}
@@ -103,27 +85,19 @@ const BookCard = ({ book }: Props) => {
                 {/* Wishlist */}
                 <button
                     onClick={handleWishlist}
-                    style={{
-                        position: "absolute", top: 12, right: 12,
-                        width: 34, height: 34, borderRadius: "50%", background: "#fff",
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        border: "none", cursor: "pointer", color: "#9ca3af",
-                        boxShadow: "0 2px 8px rgba(0,0,0,0.1)", transition: "all .2s"
-                    }}
-                    onMouseEnter={(e) => e.currentTarget.style.color = "#ef4444"}
-                    onMouseLeave={(e) => e.currentTarget.style.color = "#9ca3af"}
+                    className="absolute top-2 right-2 md:top-3 md:right-3 w-8 h-8 md:w-[34px] md:h-[34px] rounded-full bg-white flex items-center justify-center border-none cursor-pointer text-gray-400 shadow-[0_2px_8px_rgba(0,0,0,0.1)] transition-colors hover:text-red-500"
                 >
-                    <Heart size={16} />
+                    <Heart className="w-4 h-4 md:w-4 md:h-4" />
                 </button>
             </div>
 
             {/* ── Details Area ── */}
-            <div style={{ padding: 20, display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ padding: "14px 12px", display: "flex", flexDirection: "column", gap: 10 }}>
                 <div>
-                    <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "#111827", lineHeight: 1.3, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                    <h3 className="m-0 text-sm md:text-base font-bold text-gray-900 leading-snug line-clamp-2">
                         {book.title}
                     </h3>
-                    <p style={{ margin: "4px 0 0", fontSize: 13, color: "#6b7280", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    <p className="m-0 mt-1 text-xs md:text-[13px] text-gray-500 truncate">
                         {book.author}
                     </p>
                 </div>
@@ -131,11 +105,11 @@ const BookCard = ({ book }: Props) => {
                 {/* Price & Action */}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "auto", paddingTop: 4 }}>
                     <div style={{ display: "flex", flexDirection: "column" }}>
-                        <span style={{ fontSize: 18, fontWeight: 800, color: "#f97316", lineHeight: 1 }}>
+                        <span className="text-[15px] md:text-[18px] font-extrabold text-orange-500 leading-none whitespace-nowrap">
                             Rs. {currentPrice.toLocaleString()}
                         </span>
                         {discountPercent > 0 && (
-                            <span style={{ fontSize: 12, fontWeight: 500, color: "#9ca3af", textDecoration: "line-through", marginTop: 4 }}>
+                            <span className="text-[11px] md:text-xs font-medium text-gray-400 line-through mt-1">
                                 Rs. {book.price.toLocaleString()}
                             </span>
                         )}
@@ -143,23 +117,18 @@ const BookCard = ({ book }: Props) => {
 
                     <button
                         onClick={handleAddToCart}
-                        style={{
-                            display: "flex", alignItems: "center", justifyContent: "center",
-                            width: 40, height: 40, borderRadius: 12, background: "#fff7ed",
-                            color: "#f97316", border: "none", cursor: "pointer", transition: "all .2s"
-                        }}
-                        onMouseEnter={(e) => { e.currentTarget.style.background = "#f97316"; e.currentTarget.style.color = "#fff" }}
-                        onMouseLeave={(e) => { e.currentTarget.style.background = "#fff7ed"; e.currentTarget.style.color = "#f97316" }}
+                        style={{ display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginLeft: 6 }}
+                        className="w-[34px] h-[34px] md:w-10 md:h-10 rounded-lg md:rounded-xl bg-orange-50 text-orange-500 border-none cursor-pointer transition-colors hover:bg-orange-500 hover:text-white"
                     >
-                        <ShoppingCart size={18} />
+                        <ShoppingCart className="w-[16px] h-[16px] md:w-[18px] md:h-[18px]" />
                     </button>
                 </div>
 
                 {/* Stock Warning */}
                 {(book.stock <= 5 && book.stock > 0) ? (
-                    <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: "#ef4444" }}>Only {book.stock} left!</p>
+                    <p className="m-0 text-[10px] md:text-xs font-semibold text-red-500">Only {book.stock} left!</p>
                 ) : book.stock === 0 ? (
-                    <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: "#ef4444" }}>Out of Stock</p>
+                    <p className="m-0 text-[10px] md:text-xs font-semibold text-red-500">Out of Stock</p>
                 ) : null}
             </div>
         </Link>

@@ -56,9 +56,9 @@ const Login = () => {
             <div style={{ position: "absolute", top: "-10%", left: "-5%", width: 500, height: 500, background: "radial-gradient(circle, rgba(249,115,22,0.1) 0%, rgba(249,115,22,0) 70%)", borderRadius: "50%", filter: "blur(40px)", zIndex: 0, pointerEvents: "none" }} />
             <div style={{ position: "absolute", bottom: "-10%", right: "-5%", width: 400, height: 400, background: "radial-gradient(circle, rgba(249,115,22,0.08) 0%, rgba(249,115,22,0) 70%)", borderRadius: "50%", filter: "blur(40px)", zIndex: 0, pointerEvents: "none" }} />
 
-            <div style={{ width: "100%", maxWidth: 420, position: "relative", zIndex: 1 }}>
+            <div style={{ width: "100%", maxWidth: 420, position: "relative", zIndex: 1, margin: "0 auto" }}>
                 
-                <div style={{ background: "#fff", borderRadius: 28, padding: "40px 32px", boxShadow: "0 20px 60px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.02)", border: "1px solid rgba(255,255,255,0.8)" }}>
+                <div style={{ background: "#fff", borderRadius: 28, padding: "clamp(24px, 6vw, 40px) clamp(20px, 6vw, 32px)", boxShadow: "0 20px 60px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.02)", border: "1px solid rgba(255,255,255,0.8)" }}>
                     
                     {/* Header */}
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, marginBottom: 36, textAlign: "center" }}>

@@ -9,6 +9,7 @@ import {
     updateProfile,
     getAddresses,
     forgotPassword,
+    resetPassword,
     addAddress,
     updateAddress,
     deleteAddress,
@@ -22,12 +23,13 @@ const router = Router()
 router.post("/register",      registerUser)
 router.post("/login",         loginUser)
 router.post("/refresh-token", refreshAccessToken)
+router.post("/forgot-password", forgotPassword)
+router.post("/reset-password/:token", resetPassword)
 
 // ── Auth Protected ────────────────────────────────────
 router.post("/logout",          verifyJWT, logoutUser)
 router.post("/change-password", verifyJWT, changeUserPassword)
 router.get("/current-user",     verifyJWT, getCurrentUser)
-router.post("/forgot-password", forgotPassword)
 
 router.patch("/update-profile", verifyJWT, updateProfile)
 
